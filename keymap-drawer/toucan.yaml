@@ -42,7 +42,7 @@ layers:
   - {t: TAB, h: LGUI}
   - RET
   - {t: BSPC, h: SYM}
-  - {t: DEL, h: NUM}
+  - DEL
   NAV:
   - {t: ▽, type: trans}
   - '1'
