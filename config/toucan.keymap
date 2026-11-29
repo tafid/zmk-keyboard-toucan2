@@ -63,16 +63,6 @@
         };
 
         // Leader key (urob/zmk-leader-key): вызывается комбо X+C, дальше — последовательность букв
-        // Del: тап — Numword (цифры до первой не-цифры), удержание — слой NUM
-        smart_num: smart_num {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "balanced";
-            tapping-term-ms = <200>;
-            quick-tap-ms = <175>;
-            bindings = <&mo>, <&num_word>;
-        };
-
         leader: leader {
             compatible = "zmk,behavior-leader-key";
             #binding-cells = <0>;
@@ -121,6 +111,13 @@
             bindings = <&leader>;
             layers = <BASE>;
         };
+        combo_numword {
+            timeout-ms = <50>;
+            require-prior-idle-ms = <150>;
+            key-positions = <31 32>; // M ,  → Numword: цифры до первой не-цифры
+            bindings = <&num_word NUM>;
+            layers = <BASE>;
+        };
     };
 
     keymap {
@@ -132,17 +129,17 @@
                 &kp GRAVE &kp Q      &kp W      &kp E       &kp R       &kp T   &kp Y &kp U       &kp I       &kp O     &kp P        &kp LBKT
                 &kp LSHFT HML(LGUI, A) HML(LALT, S) HML(LSHFT, D) HML(LCTRL, F) &kp G   &kp H HMR(RCTRL, J) HMR(RSHFT, K) HMR(RALT, L) HMR(RGUI, SEMI) &kp SQT
                 &kp LCTRL &kp Z      &kp X      &kp C       &kp V       &kp B   &kp N &kp M       &kp COMMA   &kp DOT   &kp FSLH     &kp RBKT
-                                     &lt NUM ESC &lt NAV SPACE &mt LGUI TAB   &kp RET &lt SYM BSPC &smart_num NUM NUM
+                                     &lt NUM ESC &lt NAV SPACE &mt LGUI TAB   &kp RET &lt SYM BSPC &lt NUM DEL
             >;
         };
 
         nav {
             display-name = "NAV";
             bindings = <
-                &kp TAB     &kp N1          &kp N2       &kp N3       &kp N4       &kp N5         &kp N6   &kp N7   &kp N8 &kp N9    &kp N0 &kp BSPC
+                &trans      &kp N1          &kp N2       &kp N3       &kp N4       &kp N5         &kp N6   &kp N7   &kp N8 &kp N9    &kp N0 &trans
                 &bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp LEFT &kp DOWN &kp UP &kp RIGHT &trans &trans
-                &kp LSHFT   &studio_unlock  &trans       &trans       &trans       &trans         &trans   &trans   &trans &trans    &trans &trans
-                                                &kp LGUI     &trans       &kp SPACE      &kp RET  &trans   &kp RALT
+                &trans      &studio_unlock  &trans       &trans       &trans       &trans         &trans   &trans   &trans &trans    &trans &trans
+                                                &trans       &trans       &trans         &trans   &trans   &trans
             >;
         };
 
@@ -152,7 +149,7 @@
                 // Getreuer symbol layer v2 (getreuer.info/posts/keyboards/symbol-layer), → заменён на \; внешние колонки свои
                 &trans &kp GRAVE &kp LT   &kp GT   &kp MINUS &kp PIPE    &kp CARET &kp LBRC  &kp RBRC  &kp DLLR &kp BSLH &kp LC(BSPC)
                 &trans &kp EXCL  &kp STAR &kp FSLH &kp EQUAL &kp AMPS    &kp HASH  &kp LPAR  &kp RPAR  &kp SEMI &kp DQT  &kp QMARK
-                &trans &kp TILDE &kp PLUS &kp LBKT &kp RBKT  &kp PRCNT   &kp AT    &kp COLON &kp COMMA &kp DOT  &kp SQT  &kp DEL
+                &trans &kp TILDE &kp PLUS &kp LBKT &kp RBKT  &kp PRCNT   &kp AT    &kp COLON &kp COMMA &kp DOT  &kp SQT  &trans
                                           &trans   &trans    &trans      &trans    &trans    &trans
             >;
         };
@@ -160,10 +157,10 @@
         adj {
             display-name = "ADJ";
             bindings = <
-                &trans    &trans &kp F7 &kp F8 &kp F9 &kp F12   &kp C_VOL_DN &kp C_MUTE  &kp C_VOL_UP &trans &trans &kp BSPC
-                &kp LCTRL &trans &kp F4 &kp F5 &kp F6 &kp F11   &trans       &trans      &trans       &trans &trans &trans
+                &trans    &trans &kp F7 &kp F8 &kp F9 &kp F12   &kp C_VOL_DN &kp C_MUTE  &kp C_VOL_UP &trans &trans &trans
+                &trans    &trans &kp F4 &kp F5 &kp F6 &kp F11   &trans       &trans      &trans       &trans &trans &trans
                 &trans    &trans &kp F1 &kp F2 &kp F3 &kp F10   &trans       &trans      &trans       &trans &trans &trans
-                                   &kp LGUI &mo NAV &kp SPACE   &kp RET &mo 2 &kp RALT
+                                   &trans   &trans  &trans      &trans  &trans &trans
             >;
         };
 
@@ -180,7 +177,7 @@
         num {
             display-name = "NUM";
             bindings = <
-                &trans &trans &trans &trans &trans &trans   &kp FSLH &kp N7 &kp N8 &kp N9 &kp MINUS &kp BSPC
+                &trans &trans &trans &trans &trans &trans   &kp FSLH &kp N7 &kp N8 &kp N9 &kp MINUS &trans
                 &trans &trans &trans &trans &trans &trans   &kp STAR &kp N4 &kp N5 &kp N6 &kp PLUS  &kp EQUAL
                 &trans &trans &trans &trans &trans &trans   &kp N0   &kp N1 &kp N2 &kp N3 &kp DOT   &kp COMMA
                               &trans &trans &trans          &trans   &kp N0 &trans
