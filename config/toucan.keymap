@@ -20,6 +20,7 @@
 
 &lt {
     tapping-term-ms = <220>;
+    quick-tap-ms = <175>;   // тап, затем удержание = повтор клавиши (Bspc, Space, Esc)
 };
 
 // Два варианта HRM из одного keymap; выбирается флагом сборки (build.yaml: -DDTS_EXTRA_CPPFLAGS=-DHRM_TIMELESS)
@@ -149,7 +150,7 @@
             display-name = "SYM";
             bindings = <
                 // Getreuer symbol layer v2 (getreuer.info/posts/keyboards/symbol-layer), → заменён на \; внешние колонки свои
-                &trans &kp GRAVE &kp LT   &kp GT   &kp MINUS &kp PIPE    &kp CARET &kp LBRC  &kp RBRC  &kp DLLR &kp BSLH &kp BSPC
+                &trans &kp GRAVE &kp LT   &kp GT   &kp MINUS &kp PIPE    &kp CARET &kp LBRC  &kp RBRC  &kp DLLR &kp BSLH &kp LC(BSPC)
                 &trans &kp EXCL  &kp STAR &kp FSLH &kp EQUAL &kp AMPS    &kp HASH  &kp LPAR  &kp RPAR  &kp SEMI &kp DQT  &kp QMARK
                 &trans &kp TILDE &kp PLUS &kp LBKT &kp RBKT  &kp PRCNT   &kp AT    &kp COLON &kp COMMA &kp DOT  &kp SQT  &kp DEL
                                           &trans   &trans    &trans      &trans    &trans    &trans
