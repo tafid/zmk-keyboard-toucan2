@@ -9,6 +9,17 @@
 #define SYM  2
 #define ADJ  3
 
+// Тайминги hold-tap как на Dilemma (QMK): tapping term 220 мс; tap-preferred ближе всего к поведению QMK по умолчанию
+&mt {
+    flavor = "tap-preferred";
+    tapping-term-ms = <220>;
+    quick-tap-ms = <175>;
+};
+
+&lt {
+    tapping-term-ms = <220>;
+};
+
 / {
     conditional_layers {
         compatible = "zmk,conditional-layers";
@@ -18,16 +29,32 @@
         };
     };
 
+    combos {
+        compatible = "zmk,combos";
+        combo_minus {
+            timeout-ms = <50>;
+            key-positions = <3 4>;   // E R
+            bindings = <&kp MINUS>;
+            layers = <BASE>;
+        };
+        combo_under {
+            timeout-ms = <50>;
+            key-positions = <7 8>;   // U I
+            bindings = <&kp UNDER>;
+            layers = <BASE>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
         base {
             display-name = "BASE";
             bindings = <
-                &kp TAB   &kp Q &kp W &kp E &kp R &kp T   &kp Y &kp U  &kp I     &kp O   &kp P    &kp BSPC
-                &kp LCTRL &kp A &kp S &kp D &kp F &kp G   &kp H &kp J  &kp K     &kp L   &kp SEMI &kp SQT
-                &kp LSHFT &kp Z &kp X &kp C &kp V &kp B   &kp N &kp M  &kp COMMA &kp DOT &kp FSLH &kp ESC
-                                &kp LGUI &mo 1 &kp SPACE   &kp RET &mo 2 &kp RALT
+                &kp GRAVE &kp Q      &kp W      &kp E       &kp R       &kp T   &kp Y &kp U       &kp I       &kp O     &kp P        &kp LBKT
+                &kp LSHFT &mt LGUI A &mt LALT S &mt LSHFT D &mt LCTRL F &kp G   &kp H &mt RCTRL J &mt RSHFT K &mt RALT L &mt RGUI SEMI &kp SQT
+                &kp LCTRL &kp Z      &kp X      &kp C       &kp V       &kp B   &kp N &kp M       &kp COMMA   &kp DOT   &kp FSLH     &kp RBKT
+                                     &lt ADJ ESC &lt NAV SPACE &mt LGUI TAB   &kp RET &lt SYM BSPC &lt ADJ DEL
             >;
         };
 
