@@ -27,5 +27,8 @@ manifest:
     - name: zmk-leader-key
       remote: urob
       revision: v0.3
+    - name: zmk-auto-layer
+      remote: urob
+      revision: v0.3
   self:
     path: config
