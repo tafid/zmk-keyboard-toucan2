@@ -20,7 +20,46 @@
     tapping-term-ms = <220>;
 };
 
+// Два варианта HRM из одного keymap; выбирается флагом сборки (build.yaml: -DDTS_EXTRA_CPPFLAGS=-DHRM_TIMELESS)
+#ifdef HRM_TIMELESS
+#define HML(mod, key) &hml mod key
+#define HMR(mod, key) &hmr mod key
+#else
+#define HML(mod, key) &mt mod key
+#define HMR(mod, key) &mt mod key
+#endif
+
+#define KEYS_L 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29
+#define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35
+#define THUMBS 36 37 38 39 40 41
+
 / {
+    // Timeless HRM (urob/zmk-config): решение по следующей клавише, а не по таймеру
+    behaviors {
+        hml: hml {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_R THUMBS>;
+            hold-trigger-on-release;
+        };
+        hmr: hmr {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
+            hold-trigger-on-release;
+        };
+    };
+
     conditional_layers {
         compatible = "zmk,conditional-layers";
         tri_layer {
@@ -52,7 +91,7 @@
             display-name = "BASE";
             bindings = <
                 &kp GRAVE &kp Q      &kp W      &kp E       &kp R       &kp T   &kp Y &kp U       &kp I       &kp O     &kp P        &kp LBKT
-                &kp LSHFT &mt LGUI A &mt LALT S &mt LSHFT D &mt LCTRL F &kp G   &kp H &mt RCTRL J &mt RSHFT K &mt RALT L &mt RGUI SEMI &kp SQT
+                &kp LSHFT HML(LGUI, A) HML(LALT, S) HML(LSHFT, D) HML(LCTRL, F) &kp G   &kp H HMR(RCTRL, J) HMR(RSHFT, K) HMR(RALT, L) HMR(RGUI, SEMI) &kp SQT
                 &kp LCTRL &kp Z      &kp X      &kp C       &kp V       &kp B   &kp N &kp M       &kp COMMA   &kp DOT   &kp FSLH     &kp RBKT
                                      &lt ADJ ESC &lt NAV SPACE &mt LGUI TAB   &kp RET &lt SYM BSPC &lt ADJ DEL
             >;
