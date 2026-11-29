@@ -62,7 +62,7 @@
             hold-trigger-on-release;
         };
 
-        // Leader key (urob/zmk-leader-key): вызывается комбо X+C, дальше — последовательность букв
+        // Leader key (urob/zmk-leader-key): вызывается комбо C+V, дальше — последовательность букв
         leader: leader {
             compatible = "zmk,behavior-leader-key";
             #binding-cells = <0>;
@@ -107,7 +107,7 @@
         combo_leader {
             timeout-ms = <50>;
             require-prior-idle-ms = <150>;   // не срабатывает посреди слова
-            key-positions = <26 27>; // X C
+            key-positions = <27 28>; // C V (зеркально M+, для Numword)
             bindings = <&leader>;
             layers = <BASE>;
         };
