@@ -4,3 +4,16 @@ on: [push, pull_request, workflow_dispatch]
 jobs:
   build:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+
+  # Схема раскладки: keymap-drawer/toucan.svg коммитится в ветку (видна в README на GitHub) и кладётся артефактом drawings
+  draw:
+    if: github.event_name != 'pull_request'
+    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@v0.23.0
+    permissions:
+      contents: write
+    with:
+      keymap_patterns: "config/toucan.keymap"
+      config_path: "keymap_drawer.config.yaml"
+      destination: both
+      commit_message: "keymap-drawer render"
+      fail_on_error: true

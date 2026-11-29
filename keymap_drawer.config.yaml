@@ -1,0 +1,14 @@
+parse_config:
+  # Подписи для своих behaviors и сочетаний (zmk_keycode_map не трогаем — он заменил бы стандартные подписи)
+  raw_binding_map:
+    "&leader": "Leader"
+    "&studio_unlock": "Studio"
+    "&num_word NUM": "Numword"
+    "&kp LC(BSPC)": "Del word"
+    "&kp PSCRN": "PrtSc"
+    "&kp INS": "Ins"
+    "&kp PG_UP": "PgUp"
+    "&kp PG_DN": "PgDn"
+    "&mkp LCLK": "LClick"
+    "&mkp RCLK": "RClick"
+    "&mkp MCLK": "MClick"

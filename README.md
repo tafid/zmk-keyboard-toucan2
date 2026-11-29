@@ -1,3 +1,9 @@
+## Keymap (alt-base)
+
+![keymap](keymap-drawer/toucan.svg)
+
+Схема перерисовывается автоматически при каждом push (job `draw` в `.github/workflows/build.yml`, конфиг — `keymap_drawer.config.yaml`).
+
 # ZMK config for beekeeb Toucan2 Keyboard
 
 [The beekeeb Toucan2 Keyboard](https://beekeeb.com/introducing-toucan2/) is a wireless split 42-key column‑stagger keyboard that a display and a trackpad, with an aggressive stagger on the pinky columns.
