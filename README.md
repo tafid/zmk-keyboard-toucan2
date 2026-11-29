@@ -1,86 +1,86 @@
-# ZMK config for beekeeb Toucan2 — ветка `alt-base`
+# ZMK config for beekeeb Toucan2 — `alt-base` branch
 
-Форк [beekeeb/zmk-keyboard-toucan2](https://github.com/beekeeb/zmk-keyboard-toucan2) с собственной раскладкой: привычки перенесены с Dilemma (QMK/Vial), добавлены приёмы из [urob/zmk-config](https://github.com/urob/zmk-config) и слой символов [Pascal Getreuer](https://getreuer.info/posts/keyboards/symbol-layer/index.html).
+A fork of [beekeeb/zmk-keyboard-toucan2](https://github.com/beekeeb/zmk-keyboard-toucan2) with a custom layout: habits carried over from a Dilemma (QMK/Vial), plus techniques from [urob/zmk-config](https://github.com/urob/zmk-config) and [Pascal Getreuer's symbol layer](https://getreuer.info/posts/keyboards/symbol-layer/index.html).
 
 ![keymap](keymap-drawer/toucan.svg)
 
-Схема перерисовывается автоматически при каждом push (см. [Сборка](#сборка)).
+The diagram is redrawn automatically on every push (see [Build](#build)).
 
-## Слои
+## Layers
 
-| # | Слой | Как включается | Что внутри |
-|---|------|----------------|------------|
-| 0 | BASE | всегда | QWERTY, home row mods, края `` ` `` Shift Ctrl / `[` `'` `]` |
-| 1 | NAV | удержание Space | цифры, стрелки, Home/PgDn/PgUp/End, PrtSc, Ins, Bluetooth, Studio |
-| 2 | SYM | удержание Bspc | слой символов Гетройера |
-| 3 | ADJ | Space + Bspc одновременно (tri-layer) | F1–F12, громкость |
-| 4 | MOU | касание трекпада | клики мыши на thumbs |
-| 5 | NUM | удержание Esc или Del, Numword | цифровой блок справа |
-| 6–7 | extra_2/3 | — | зарезервированы для ZMK Studio |
+| # | Layer | Activation | Contents |
+|---|-------|------------|----------|
+| 0 | BASE | always on | QWERTY, home row mods, outer columns `` ` `` Shift Ctrl / `[` `'` `]` |
+| 1 | NAV | hold Space | numbers, arrows, Home/PgDn/PgUp/End, PrtSc, Ins, Bluetooth, Studio |
+| 2 | SYM | hold Bspc | Getreuer's symbol layer |
+| 3 | ADJ | Space + Bspc together (tri-layer) | F1–F12, volume |
+| 4 | MOU | touching the trackpad | mouse clicks on the thumbs |
+| 5 | NUM | hold Esc or Del, Numword | numpad on the right half |
+| 6–7 | extra_2/3 | — | reserved for ZMK Studio |
 
-Thumbs: `Esc/NUM  Space/NAV  Tab/GUI | Enter  Bspc/SYM  Del/NUM`. Tab, Esc, Space, Enter, Bspc, Del есть только на thumbs.
+Thumbs: `Esc/NUM  Space/NAV  Tab/GUI | Enter  Bspc/SYM  Del/NUM`. Tab, Esc, Space, Enter, Bspc and Del live on the thumbs only.
 
-## Что использовано и зачем
+## What's used and why
 
-### Home row mods — «timeless» (urob)
-GUI/Alt/Shift/Ctrl на `A S D F` и зеркально на `J K L ;`. Решение «буква или модификатор» принимается не по таймеру, а по следующему нажатию:
-- `require-prior-idle-ms = 150` — клавиша, нажатая сразу после другой, всегда буква (нет ложных модов при быстрой печати);
-- `flavor = "balanced"` — если другая клавиша нажата и отпущена, пока HRM держится, — это модификатор, ждать таймер не нужно;
-- positional hold-tap + `hold-trigger-on-release` — модификатор срабатывает, только если следующая клавиша на другой руке или thumb; несколько модов одной рукой работают;
-- `tapping-term-ms = 280` — запасной таймер: мод + буква той же рукой — подержать мод ~0,3 с.
+### Home row mods — "timeless" (urob)
+GUI/Alt/Shift/Ctrl on `A S D F`, mirrored on `J K L ;`. Whether a key is a letter or a modifier is decided by the next key press rather than by a timer:
+- `require-prior-idle-ms = 150` — a key pressed right after another key is always a letter (no misfires during fast typing);
+- `flavor = "balanced"` — if another key is pressed and released while the HRM is held, it's a modifier, no need to wait for the timer;
+- positional hold-tap + `hold-trigger-on-release` — the modifier only triggers when the next key is on the other hand or a thumb; several mods on one hand still combine;
+- `tapping-term-ms = 280` — fallback timer: for mod + letter on the same hand, hold the mod for ~0.3 s.
 
-Запасной «классический» вариант (`&mt`, `tap-preferred`, 220 мс) собирается тем же коммитом — см. [Сборка](#сборка).
+A "classic" fallback (`&mt`, `tap-preferred`, 220 ms) is built from the same commit — see [Build](#build).
 
-### Слой символов Гетройера (SYM)
-Символы сгруппированы (сравнения `! < > =`, арифметика `- + / *`, скобки), частые пары набираются перекатом пальцев: `!=`, `<=`, `+=`, `/*`, `->`, `=>`, `()`. Отличия от оригинала: `→` заменён на `\`, на правом краю — `Ctrl+Bspc` (удалить слово), `?`.
+### Getreuer's symbol layer (SYM)
+Symbols are grouped (comparisons `! < > =`, arithmetic `- + / *`, brackets), and common pairs are finger rolls: `!=`, `<=`, `+=`, `/*`, `->`, `=>`, `()`. Differences from the original: `→` is replaced with `\`; the right edge has `Ctrl+Bspc` (delete word) and `?`.
 
-### Комбо (только на BASE)
-| Клавиши | Результат |
-|---------|-----------|
+### Combos (BASE only)
+| Keys | Result |
+|------|--------|
 | E + R | `-` |
 | U + I | `_` |
 | C + V | Leader |
 | M + , | Numword |
 
-### Leader key — модуль [urob/zmk-leader-key](https://github.com/urob/zmk-leader-key)
-C+V, затем последовательность букв:
+### Leader key — [urob/zmk-leader-key](https://github.com/urob/zmk-leader-key) module
+C+V, then a letter sequence:
 
-| Последовательность | Действие |
-|--------------------|----------|
-| `B A` / `B S` / `B D` / `B F` / `B G` | Bluetooth-профиль 0–4 |
-| `C L E A R` | очистить текущий BT-профиль |
-| `U S B` / `B L E` | куда отправлять нажатия |
-| `B O O T` | загрузчик (левая половина) |
-| `R E S E T` | перезагрузка |
-| `S T U D` | разблокировать ZMK Studio |
+| Sequence | Action |
+|----------|--------|
+| `B A` / `B S` / `B D` / `B F` / `B G` | Bluetooth profile 0–4 |
+| `C L E A R` | clear the current BT profile |
+| `U S B` / `B L E` | select output |
+| `B O O T` | bootloader (left half) |
+| `R E S E T` | reset |
+| `S T U D` | unlock ZMK Studio |
 | `C A P S` | Caps Word |
 
-### Numword — модуль [urob/zmk-auto-layer](https://github.com/urob/zmk-auto-layer)
-M+, включает слой цифр, который сам выключается на первой не-цифре (пробел, Enter, буква левой руки). Bspc, `.`, `,`, `-`, `+`, `*`, `/`, `=` его не выключают.
+### Numword — [urob/zmk-auto-layer](https://github.com/urob/zmk-auto-layer) module
+M+, activates the number layer, which turns itself off on the first non-number key (space, Enter, a left-hand letter). Bspc, `.`, `,`, `-`, `+`, `*`, `/` and `=` keep it on.
 
-### Повтор и прочее
-- Тап, затем сразу удержание thumb-клавиши (≤175 мс) — повтор: Bspc, Del, Space, Esc (`quick-tap-ms`).
-- Прокрутка двумя пальцами инвертирована (переопределение `trackpad_listener` в keymap).
-- Из ADJ upstream убраны две ошибочные привязки (`&mo TAB`, `&bt LSHFT`).
+### Key repeat and other tweaks
+- Tap, then immediately hold a thumb key (≤175 ms) to repeat it: Bspc, Del, Space, Esc (`quick-tap-ms`).
+- Two-finger scrolling is inverted (`trackpad_listener` override in the keymap).
+- Two broken upstream bindings in ADJ (`&mo TAB`, `&bt LSHFT`) were removed.
 
-## Сборка
+## Build
 
-GitHub Actions ([.github/workflows/build.yml](.github/workflows/build.yml)) на каждый push:
-- **build** — прошивки: `toucan_left_timeless.uf2`, `toucan_left_classic.uf2`, `toucan_right`, `settings_reset`. Вариант HRM выбирается флагом `-DDTS_EXTRA_CPPFLAGS=-DHRM_TIMELESS` в [build.yaml](build.yaml).
-- **draw** — [keymap-drawer](https://github.com/caksoylar/keymap-drawer) рисует `keymap-drawer/toucan.svg` и коммитит в ветку (ботом), плюс артефакт `drawings`. Подписи — [keymap_drawer.config.yaml](keymap_drawer.config.yaml), геометрия — [config/toucan.json](config/toucan.json).
+GitHub Actions ([.github/workflows/build.yml](.github/workflows/build.yml)) on every push:
+- **build** — firmware: `toucan_left_timeless.uf2`, `toucan_left_classic.uf2`, `toucan_right`, `settings_reset`. The HRM variant is selected with the `-DDTS_EXTRA_CPPFLAGS=-DHRM_TIMELESS` flag in [build.yaml](build.yaml).
+- **draw** — [keymap-drawer](https://github.com/caksoylar/keymap-drawer) renders `keymap-drawer/toucan.svg`, commits it to the branch (as a bot) and uploads a `drawings` artifact. Labels: [keymap_drawer.config.yaml](keymap_drawer.config.yaml); geometry: [config/toucan.json](config/toucan.json).
 
-Перед своими правками — `git pull` (бот добавляет коммит со схемой).
+Run `git pull` before making changes (the bot adds a commit with the diagram).
 
-## Прошивка
-- Раскладка живёт на **левой** половине (central) — после правок keymap достаточно прошить левую.
-- Правую (peripheral) — только при смене версии ZMK или настроек трекпада/железа правой.
-- Вход в загрузчик: двойной RST или leader `B O O T` → скопировать `.uf2` на диск `XIAO-BOOT`.
-- **Если новый слой не работает после прошивки:** ZMK Studio хранит порядок слоёв в памяти, и он важнее прошивки. https://zmk.studio (Chrome, USB) → разблокировать → **Restore Stock Settings**. Bluetooth-пары не сбрасываются.
-- Изменения, сохранённые в ZMK Studio, перекрывают keymap — главный источник раскладки — файл [config/toucan.keymap](config/toucan.keymap).
+## Flashing
+- The layout lives on the **left** half (central) — after keymap changes, flashing the left half is enough.
+- Flash the right half (peripheral) only when the ZMK version or the trackpad/right-half hardware settings change.
+- Enter the bootloader: double-tap RST or leader `B O O T`, then copy the `.uf2` to the `XIAO-BOOT` drive.
+- **If a new layer doesn't work after flashing:** ZMK Studio stores the layer order in the keyboard's memory, and it takes precedence over the firmware. Go to https://zmk.studio (Chrome, USB) → unlock → **Restore Stock Settings**. Bluetooth pairings are kept.
+- Changes saved in ZMK Studio override the keymap — the source of truth for the layout is [config/toucan.keymap](config/toucan.keymap).
 
-## Файлы
+## Files
 - **Keymap**: [config/toucan.keymap](config/toucan.keymap)
-- **Модули**: [config/west.yml](config/west.yml) (ZMK `v0.3`, `zmk-leader-key v0.3`, `zmk-auto-layer v0.3`)
+- **Modules**: [config/west.yml](config/west.yml) (ZMK `v0.3`, `zmk-leader-key v0.3`, `zmk-auto-layer v0.3`)
 - **General configs**: [boards/shields/toucan/toucan_left.conf](boards/shields/toucan/toucan_left.conf) and [boards/shields/toucan/toucan_right.conf](boards/shields/toucan/toucan_right.conf)
 - **Swipe shortcuts**: the `swipe_button_mapper` node in [boards/shields/toucan/toucan.dtsi](boards/shields/toucan/toucan.dtsi)
 - **Trackpad settings**: the `tps43_trackpad` node in [boards/shields/toucan/toucan_right.overlay](boards/shields/toucan/toucan_right.overlay)
