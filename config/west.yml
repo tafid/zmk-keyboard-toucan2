@@ -8,6 +8,8 @@ manifest:
       url-base: https://github.com/geeksville
     - name: beekeeb
       url-base: https://github.com/beekeeb
+    - name: urob
+      url-base: https://github.com/urob
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -22,5 +24,8 @@ manifest:
     - name: zmk-input-zoom
       remote: beekeeb
       revision: main
+    - name: zmk-leader-key
+      remote: urob
+      revision: v0.3
   self:
     path: config

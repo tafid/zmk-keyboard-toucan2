@@ -58,6 +58,25 @@
             hold-trigger-key-positions = <KEYS_L THUMBS>;
             hold-trigger-on-release;
         };
+
+        // Leader key (urob/zmk-leader-key): вызывается комбо X+C, дальше — последовательность букв
+        leader: leader {
+            compatible = "zmk,behavior-leader-key";
+            #binding-cells = <0>;
+            ignore-keys = <LSHFT RSHFT>;
+            bt0   { sequence = <B A>;       bindings = <&bt BT_SEL 0>; };   // буквы на местах BT_SEL в NAV
+            bt1   { sequence = <B S>;       bindings = <&bt BT_SEL 1>; };
+            bt2   { sequence = <B D>;       bindings = <&bt BT_SEL 2>; };
+            bt3   { sequence = <B F>;       bindings = <&bt BT_SEL 3>; };
+            bt4   { sequence = <B G>;       bindings = <&bt BT_SEL 4>; };
+            btclr { sequence = <C L E A R>; bindings = <&bt BT_CLR>; };
+            usb   { sequence = <U S B>;     bindings = <&out OUT_USB>; };
+            ble   { sequence = <B L E>;     bindings = <&out OUT_BLE>; };
+            boot  { sequence = <B O O T>;   bindings = <&bootloader>; };
+            reset { sequence = <R E S E T>; bindings = <&sys_reset>; };
+            stud  { sequence = <S T U D>;   bindings = <&studio_unlock>; };
+            caps  { sequence = <C A P S>;   bindings = <&caps_word>; };
+        };
     };
 
     conditional_layers {
@@ -80,6 +99,13 @@
             timeout-ms = <50>;
             key-positions = <7 8>;   // U I
             bindings = <&kp UNDER>;
+            layers = <BASE>;
+        };
+        combo_leader {
+            timeout-ms = <50>;
+            require-prior-idle-ms = <150>;   // не срабатывает посреди слова
+            key-positions = <26 27>; // X C
+            bindings = <&leader>;
             layers = <BASE>;
         };
     };
