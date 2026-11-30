@@ -199,7 +199,7 @@
         H_COMBO(combo_lbrc, 31 32, &kp LBRC, NAV)
         H_COMBO(combo_rbrc, 32 33, &kp RBRC, NAV)
         // Вертикальные (30 мс, idle 50). Не в NUM: справа там цифровой блок (у urob NUM другой)
-#define V_COMBO(name, pos, key) name { timeout-ms = <30>; require-prior-idle-ms = <50>; key-positions = <pos>; bindings = <&kp key>; layers = <BASE NAV>; };
+#define V_COMBO(name, pos, kc) name { timeout-ms = <30>; require-prior-idle-ms = <50>; key-positions = <pos>; bindings = <&kp kc>; layers = <BASE NAV>; };
         V_COMBO(combo_at,    2 14,  AT)      // W S
         V_COMBO(combo_hash,  3 15,  HASH)    // E D
         V_COMBO(combo_dllr,  4 16,  DLLR)    // R F
