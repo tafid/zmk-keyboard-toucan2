@@ -68,12 +68,12 @@ layers:
   - RIGHT
   - PrtSc
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   - Studio
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - '!'
+  - '@'
+  - '#'
+  - $
+  - '%'
   - HOME
   - PgDn
   - PgUp
