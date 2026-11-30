@@ -42,7 +42,7 @@ Symbols are grouped (comparisons `! < > =`, arithmetic `- + / *`, brackets), and
 | Q + W | Smart-mouse | BASE |
 
 Symbol combos from [urob/zmk-config](https://github.com/urob/zmk-config) (`config/combos.dtsi`), mapped to QWERTY positions.
-Vertical (same finger, 30 ms, only after 50 ms idle; BASE and NAV):
+Vertical (same finger, 30 ms, only after 50 ms idle; BASE only — urob also has them on NAV/NUM because he has no symbol layer):
 
 | Left | | Right | |
 |------|---|-------|---|
