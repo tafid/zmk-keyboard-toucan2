@@ -130,7 +130,7 @@ layers:
   - {type: held}
   - {t: ▽, type: trans}
   ADJ:
-  - {t: ▽, type: trans}
+  - Leader
   - VOL DN
   - MUTE
   - VOL UP
