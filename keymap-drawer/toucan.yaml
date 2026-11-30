@@ -100,10 +100,10 @@ layers:
   - '-'
   - BSPC
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - LGUI
+  - LALT
+  - LSHFT
+  - LCTRL
   - {t: ▽, type: trans}
   - '*'
   - '4'
