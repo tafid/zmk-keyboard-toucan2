@@ -8,9 +8,9 @@
 
 #define BASE 0
 #define NAV  1
-#define SYM  2
+#define SYM  5   // поменян с NUM: ADJ (3) = NAV+NUM должен быть выше NUM
 #define ADJ  3
-#define NUM  5   // сразу после MOU (4), до reserved extra_2/extra_3
+#define NUM  2   // ниже ADJ (3), иначе цифры перекроют F-клавиши ADJ
 #define MSE  6   // мышь с клавиатуры (smart-mouse, как у urob)
 
 // Тайминги hold-tap как на Dilemma (QMK): tapping term 220 мс; tap-preferred ближе всего к поведению QMK по умолчанию
@@ -41,6 +41,7 @@
 // Прокрутка двумя пальцами — в обратную сторону (драйвер правой половины задаёт invert-scroll-y; переворачиваем обратно на левой)
 &trackpad_listener {
     input-processors = <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 20>, <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>, <&zip_zoom_mapper>, <&is_touching_processor>, <&swipe_button_mapper>;
+    scroller { layers = <NAV SYM>; };   // в шилде <1 2>; после обмена номеров 2 = NUM
 };
 
 // Мышь с клавиатуры: ускорение как у urob/zmk-config (config/mouse.dtsi)
@@ -54,7 +55,7 @@
     time-to-max-speed-ms = <300>;
     delay-ms = <0>;
 };
-// Пока держишь NAV (Space) — курсор/скролл ×3 (warp), NUM (Del) — курсор ×0,5 (precision)
+// Пока держишь NAV (Space) — курсор/скролл ×3 (warp), NUM (Bspc) — курсор ×0,5 (precision); только мышь с клавиатуры, не трекпад
 &mmv_input_listener {
     warp { layers = <NAV>; input-processors = <&zip_xy_scaler 3 1>; };
     precision { layers = <NUM>; input-processors = <&zip_xy_scaler 1 2>; };
@@ -157,8 +158,8 @@
     conditional_layers {
         compatible = "zmk,conditional-layers";
         tri_layer {
-            if-layers = <1 2>;
-            then-layer = <3>;
+            if-layers = <NAV NUM>;   // Space + Bspc
+            then-layer = <ADJ>;
         };
     };
 
@@ -227,7 +228,7 @@
                 &kp GRAVE &kp Q      &kp W      &kp E       &kp R       &kp T   &kp Y &kp U       &kp I       &kp O     &kp P        &kp LBKT
                 &kp LSHFT HML(LGUI, A) HML(LALT, S) HML(LSHFT, D) HML(LCTRL, F) &kp G   &kp H HMR(RCTRL, J) HMR(RSHFT, K) HMR(RALT, L) HMR(RGUI, SEMI) &kp SQT
                 &kp LCTRL &kp Z      &kp X      &kp C       &kp V       &kp B   &kp N &kp M       &kp COMMA   &kp DOT   &kp FSLH     &kp RBKT
-                                     &kp ESC &lt NAV SPACE &mt LGUI TAB   &kp RET &lt SYM BSPC &lt NUM DEL
+                                     &kp ESC &lt NAV SPACE &mt LGUI TAB   &kp RET &lt NUM BSPC &lt SYM DEL
             >;
         };
 
@@ -241,21 +242,20 @@
             >;
         };
 
-        sym {
-            display-name = "SYM";
+        num {
+            display-name = "NUM";
             bindings = <
-                // Getreuer symbol layer v2 (getreuer.info/posts/keyboards/symbol-layer), → заменён на \; внешние колонки свои
-                &trans &kp GRAVE &kp LT   &kp GT   &kp MINUS &kp PIPE    &kp CARET &kp LBRC  &kp RBRC  &kp DLLR &kp BSLH &kp LC(BSPC)
-                &trans &kp EXCL  &kp STAR &kp FSLH &kp EQUAL &kp AMPS    &kp HASH  &kp LPAR  &kp RPAR  &kp SEMI &kp DQT  &kp QMARK
-                &trans &kp TILDE &kp PLUS &kp LBKT &kp RBKT  &kp PRCNT   &kp AT    &kp COLON &kp COMMA &kp DOT  &kp SQT  &trans
-                                          &trans   &trans    &trans      &trans    &trans    &trans
+                &trans &trans &trans &trans &trans &trans   &kp FSLH &kp N7 &kp N8 &kp N9 &kp MINUS &trans
+                &trans &trans &trans &trans &trans &trans   &kp STAR &kp N4 &kp N5 &kp N6 &kp PLUS  &kp EQUAL
+                &trans &trans &trans &trans &trans &trans   &kp N0   &kp N1 &kp N2 &kp N3 &kp DOT   &kp COMMA
+                              &trans &trans &trans          &trans   &trans &trans
             >;
         };
 
         adj {
             display-name = "ADJ";
             bindings = <
-                // F-клавиши — на местах цифр слоя NUM; слева обычные модификаторы (в ADJ &trans проваливается в SYM/NAV, а не в HRM)
+                // F-клавиши — на местах цифр слоя NUM; слева обычные модификаторы (в ADJ &trans проваливается в NUM/NAV, а не в HRM)
                 &trans &kp C_VOL_DN &kp C_MUTE &kp C_VOL_UP &none     &none   &none &kp F7 &kp F8 &kp F9 &kp F12 &none
                 &trans &kp LGUI     &kp LALT   &kp LSHFT    &kp LCTRL &none   &none &kp F4 &kp F5 &kp F6 &kp F11 &none
                 &trans &none        &none      &none        &none     &none   &none &kp F1 &kp F2 &kp F3 &kp F10 &none
@@ -273,13 +273,14 @@
             >;
         };
 
-        num {
-            display-name = "NUM";
+        sym {
+            display-name = "SYM";
             bindings = <
-                &trans &trans &trans &trans &trans &trans   &kp FSLH &kp N7 &kp N8 &kp N9 &kp MINUS &trans
-                &trans &trans &trans &trans &trans &trans   &kp STAR &kp N4 &kp N5 &kp N6 &kp PLUS  &kp EQUAL
-                &trans &trans &trans &trans &trans &trans   &kp N0   &kp N1 &kp N2 &kp N3 &kp DOT   &kp COMMA
-                              &trans &trans &trans          &trans   &trans &trans
+                // Getreuer symbol layer v2 (getreuer.info/posts/keyboards/symbol-layer), → заменён на \; внешние колонки свои
+                &trans &kp GRAVE &kp LT   &kp GT   &kp MINUS &kp PIPE    &kp CARET &kp LBRC  &kp RBRC  &kp DLLR &kp BSLH &kp LC(BSPC)
+                &trans &kp EXCL  &kp STAR &kp FSLH &kp EQUAL &kp AMPS    &kp HASH  &kp LPAR  &kp RPAR  &kp SEMI &kp DQT  &kp QMARK
+                &trans &kp TILDE &kp PLUS &kp LBKT &kp RBKT  &kp PRCNT   &kp AT    &kp COLON &kp COMMA &kp DOT  &kp SQT  &trans
+                                          &trans   &trans    &trans      &trans    &trans    &trans
             >;
         };
 

@@ -12,13 +12,13 @@ The diagram is redrawn automatically on every push (see [Build](#build)).
 |---|-------|------------|----------|
 | 0 | BASE | always on | QWERTY, home row mods, outer columns `` ` `` Shift Ctrl / `[` `'` `]` |
 | 1 | NAV | hold Space | numbers, shifted numbers `! @ # $ %` under 1–5, arrows, Home/PgDn/PgUp/End, PrtSc, ScrLk, Ins, Pause, Studio; left home row falls through to Shift and home-row mods (Ctrl/Shift+arrows) |
-| 2 | SYM | hold Bspc | Getreuer's symbol layer |
-| 3 | ADJ | Space + Bspc together (tri-layer) | F1–F12, volume |
+| 2 | NUM | hold Bspc, Numword | numpad on the right half |
+| 3 | ADJ | Space + Bspc together (tri-layer NAV + NUM) | F1–F12, volume |
 | 4 | MOU | touching the trackpad | mouse clicks on the thumbs |
-| 5 | NUM | hold Del, Numword | numpad on the right half |
+| 5 | SYM | hold Del | Getreuer's symbol layer (most symbols are also on combos) |
 | 6–7 | extra_2/3 | — | reserved for ZMK Studio |
 
-Thumbs: `Esc  Space/NAV  Tab/GUI | Enter  Bspc/SYM  Del/NUM`. Tab, Esc, Space, Enter, Bspc and Del live on the thumbs only.
+Thumbs: `Esc  Space/NAV  Tab/GUI | Enter  Bspc/NUM  Del/SYM`. Tab, Esc, Space, Enter, Bspc and Del live on the thumbs only.
 
 ## What's used and why
 
