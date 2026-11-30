@@ -165,13 +165,13 @@
 
     combos {
         compatible = "zmk,combos";
-        combo_minus {
+        combo_er_minus {
             timeout-ms = <50>;
             key-positions = <3 4>;   // E R → - (дублирует J+M из urob)
             bindings = <&kp MINUS>;
             layers = <BASE>;
         };
-        combo_under {
+        combo_ui_under {
             timeout-ms = <50>;
             key-positions = <7 8>;   // U I → _ (дублирует H+N из urob)
             bindings = <&kp UNDER>;
