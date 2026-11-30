@@ -302,6 +302,12 @@ layers:
   - Scr↓
   - {t: ▽, type: trans}
 combos:
+- p: [3, 4]
+  k: '-'
+  l: [BASE]
+- p: [7, 8]
+  k: _
+  l: [BASE]
 - p: [27, 28]
   k: Leader
   l: [BASE]
