@@ -67,7 +67,7 @@ layers:
   - UP
   - RIGHT
   - PrtSc
-  - {t: ▽, type: trans}
+  - ScrLk
   - Studio
   - '!'
   - '@'
@@ -79,7 +79,7 @@ layers:
   - PgUp
   - END
   - Ins
-  - {t: ▽, type: trans}
+  - Pause
   - {t: ▽, type: trans}
   - {type: held}
   - {t: ▽, type: trans}
@@ -302,18 +302,84 @@ layers:
   - Scr↓
   - {t: ▽, type: trans}
 combos:
-- p: [3, 4]
-  k: '-'
-  l: [BASE]
-- p: [7, 8]
-  k: _
-  l: [BASE]
 - p: [27, 28]
   k: Leader
   l: [BASE]
-- p: [31, 32]
+- p: [33, 34]
   k: Numword
   l: [BASE]
 - p: [1, 2]
   k: Mouse
   l: [BASE]
+- p: [19, 20]
+  k: (
+  l: [BASE]
+- p: [20, 21]
+  k: )
+  l: [BASE]
+- p: [31, 32]
+  k: '['
+  l: [BASE]
+- p: [32, 33]
+  k: ']'
+  l: [BASE]
+- p: [19, 20]
+  k: <
+  l: [NAV]
+- p: [20, 21]
+  k: '>'
+  l: [NAV]
+- p: [31, 32]
+  k: '{'
+  l: [NAV]
+- p: [32, 33]
+  k: '}'
+  l: [NAV]
+- p: [2, 14]
+  k: '@'
+  l: [BASE, NAV]
+- p: [3, 15]
+  k: '#'
+  l: [BASE, NAV]
+- p: [4, 16]
+  k: $
+  l: [BASE, NAV]
+- p: [5, 17]
+  k: '%'
+  l: [BASE, NAV]
+- p: [14, 26]
+  k: '`'
+  l: [BASE, NAV]
+- p: [15, 27]
+  k: \
+  l: [BASE, NAV]
+- p: [16, 28]
+  k: '='
+  l: [BASE, NAV]
+- p: [17, 29]
+  k: '~'
+  l: [BASE, NAV]
+- p: [6, 18]
+  k: ^
+  l: [BASE, NAV]
+- p: [7, 19]
+  k: +
+  l: [BASE, NAV]
+- p: [8, 20]
+  k: '*'
+  l: [BASE, NAV]
+- p: [9, 21]
+  k: '&'
+  l: [BASE, NAV]
+- p: [18, 30]
+  k: _
+  l: [BASE, NAV]
+- p: [19, 31]
+  k: '-'
+  l: [BASE, NAV]
+- p: [20, 32]
+  k: /
+  l: [BASE, NAV]
+- p: [21, 33]
+  k: '|'
+  l: [BASE, NAV]
