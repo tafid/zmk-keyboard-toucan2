@@ -11,7 +11,7 @@ The diagram is redrawn automatically on every push (see [Build](#build)).
 | # | Layer | Activation | Contents |
 |---|-------|------------|----------|
 | 0 | BASE | always on | QWERTY, home row mods, outer columns `` ` `` Shift Ctrl / `[` `'` `]` |
-| 1 | NAV | hold Space | numbers, shifted numbers `! @ # $ %` under 1–5, arrows, Home/PgDn/PgUp/End, PrtSc, ScrLk, Ins, Pause, Bluetooth, Studio |
+| 1 | NAV | hold Space | numbers, shifted numbers `! @ # $ %` under 1–5, arrows, Home/PgDn/PgUp/End, PrtSc, ScrLk, Ins, Pause, Studio; left home row falls through to Shift and home-row mods (Ctrl/Shift+arrows) |
 | 2 | SYM | hold Bspc | Getreuer's symbol layer |
 | 3 | ADJ | Space + Bspc together (tri-layer) | F1–F12, volume |
 | 4 | MOU | touching the trackpad | mouse clicks on the thumbs |
