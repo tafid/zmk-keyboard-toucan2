@@ -337,49 +337,49 @@ combos:
   l: [NAV]
 - p: [2, 14]
   k: '@'
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [3, 15]
   k: '#'
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [4, 16]
   k: $
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [5, 17]
   k: '%'
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [14, 26]
   k: '`'
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [15, 27]
   k: \
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [16, 28]
   k: '='
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [17, 29]
   k: '~'
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [6, 18]
   k: ^
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [7, 19]
   k: +
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [8, 20]
   k: '*'
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [9, 21]
   k: '&'
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [18, 30]
   k: _
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [19, 31]
   k: '-'
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [20, 32]
   k: /
-  l: [BASE, NAV]
+  l: [BASE]
 - p: [21, 33]
   k: '|'
-  l: [BASE, NAV]
+  l: [BASE]
