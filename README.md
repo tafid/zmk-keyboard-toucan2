@@ -91,6 +91,7 @@ Run `git pull` before making changes (the bot adds a commit with the diagram).
 - The layout lives on the **left** half (central) — after keymap changes, flashing the left half is enough.
 - Flash the right half (peripheral) only when the ZMK version or the trackpad/right-half hardware settings change.
 - Enter the bootloader: double-tap RST or leader `B O O T`, then copy the `.uf2` to the `XIAO-BOOT` drive.
+- **Bluetooth "connected" but not typing (reconnects every few seconds):** the pairing keys on the host and the keyboard no longer match (`bluetoothctl info` shows `Paired: no`, `Connected: yes`). Clear both sides: `bluetoothctl remove <addr>` → unplug USB (or leader `B L E`) → leader `B A`, then leader `C L E A R` → `bluetoothctl` `scan on`, `pair`, `trust`, `connect`. While USB is plugged in, ZMK sends keys over USB, not BT. Flashing firmware keeps pairings; only `settings_reset` clears them. There are no BT keys on NAV (accidental profile switches while typing) — use the leader.
 - **If a new layer doesn't work after flashing:** ZMK Studio stores the layer order in the keyboard's memory, and it takes precedence over the firmware. Go to https://zmk.studio (Chrome, USB) → unlock → **Restore Stock Settings**. Bluetooth pairings are kept.
 - Changes saved in ZMK Studio override the keymap — the source of truth for the layout is [config/toucan.keymap](config/toucan.keymap).
 
