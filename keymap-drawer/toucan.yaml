@@ -44,7 +44,7 @@ layers:
   - {t: BSPC, h: NUM}
   - {t: DEL, h: SYM}
   NAV:
-  - {t: ▽, type: trans}
+  - Studio
   - '1'
   - '2'
   - '3'
@@ -68,12 +68,12 @@ layers:
   - RIGHT
   - PrtSc
   - ScrLk
-  - Studio
-  - '!'
-  - '@'
-  - '#'
-  - $
-  - '%'
+  - Gui+1
+  - Gui+2
+  - Gui+3
+  - Gui+4
+  - Gui+5
+  - Gui+6
   - HOME
   - PgDn
   - PgUp
