@@ -41,8 +41,8 @@ layers:
   - {t: SPACE, h: NAV}
   - {t: TAB, h: LGUI}
   - RET
-  - {t: BSPC, h: SYM}
-  - {t: DEL, h: NUM}
+  - {t: BSPC, h: NUM}
+  - {t: DEL, h: SYM}
   NAV:
   - {t: ▽, type: trans}
   - '1'
@@ -86,43 +86,43 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  SYM:
+  NUM:
   - {t: ▽, type: trans}
-  - '`'
-  - <
-  - '>'
-  - '-'
-  - '|'
-  - ^
-  - '{'
-  - '}'
-  - $
-  - \
-  - Del word
   - {t: ▽, type: trans}
-  - '!'
-  - '*'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - /
-  - '='
-  - '&'
-  - '#'
-  - (
-  - )
-  - ;
-  - '"'
-  - '?'
+  - '7'
+  - '8'
+  - '9'
+  - '-'
   - {t: ▽, type: trans}
-  - '~'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '*'
+  - '4'
+  - '5'
+  - '6'
   - +
-  - '['
-  - ']'
-  - '%'
-  - '@'
-  - ':'
-  - ','
-  - .
-  - ''''
+  - '='
   - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '0'
+  - '1'
+  - '2'
+  - '3'
+  - .
+  - ','
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -215,43 +215,43 @@ layers:
   - LClick
   - RClick
   - MClick
-  NUM:
+  SYM:
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - /
-  - '7'
-  - '8'
-  - '9'
+  - '`'
+  - <
+  - '>'
   - '-'
+  - '|'
+  - ^
+  - '{'
+  - '}'
+  - $
+  - \
+  - Del word
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - '!'
   - '*'
-  - '4'
-  - '5'
-  - '6'
-  - +
+  - /
   - '='
+  - '&'
+  - '#'
+  - (
+  - )
+  - ;
+  - '"'
+  - '?'
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '0'
-  - '1'
-  - '2'
-  - '3'
-  - .
+  - '~'
+  - +
+  - '['
+  - ']'
+  - '%'
+  - '@'
+  - ':'
   - ','
+  - .
+  - ''''
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
