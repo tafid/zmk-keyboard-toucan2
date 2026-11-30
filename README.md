@@ -11,7 +11,7 @@ The diagram is redrawn automatically on every push (see [Build](#build)).
 | # | Layer | Activation | Contents |
 |---|-------|------------|----------|
 | 0 | BASE | always on | QWERTY, home row mods, outer columns `` ` `` Shift Ctrl / `[` `'` `]` |
-| 1 | NAV | hold Space | numbers, shifted numbers `! @ # $ %` under 1–5, arrows, Home/PgDn/PgUp/End, PrtSc, ScrLk, Ins, Pause, Studio; plain GUI/Alt/Shift/Ctrl on the left home row (instant, for Ctrl/Shift+arrows) |
+| 1 | NAV | hold Space | numbers, Super+1…6 (Hyprland workspaces) on the left bottom row, Studio unlock top-left, arrows, Home/PgDn/PgUp/End, PrtSc, ScrLk, Ins, Pause; plain GUI/Alt/Shift/Ctrl on the left home row (instant, for Ctrl/Shift+arrows) |
 | 2 | NUM | hold Bspc, Numword | numpad on the right half; Bspc on the `[` key |
 | 3 | ADJ | Space + Bspc together (tri-layer NAV + NUM) | F1–F12, volume |
 | 4 | MOU | touching the trackpad | mouse clicks on the thumbs |
