@@ -65,12 +65,12 @@ C+V, then a letter sequence:
 | Sequence | Action |
 |----------|--------|
 | `B A` / `B S` / `B D` / `B F` / `B G` | Bluetooth profile 0–4 |
-| `C L E A R` | clear the current BT profile |
+| `C L R` | clear the current BT profile |
 | `U S B` / `B L E` | select output |
 | `B O O T` | bootloader of the half where the leader was pressed: ADJ (Space + Bspc) + the outer top corner of that half (left corner → left, right corner → right); C+V is the left half |
 | `R E S E T` | reset |
-| `S T U D` | unlock ZMK Studio |
-| `C A P S` | Caps Word |
+| `S T U` | unlock ZMK Studio |
+| `C A P` | Caps Word |
 
 ### Numword — [urob/zmk-auto-layer](https://github.com/urob/zmk-auto-layer) module
 .+/ activates the number layer, which turns itself off on the first non-number key (space, Enter, a left-hand letter). Bspc, `.`, `,`, `-`, `+`, `*`, `/` and `=` keep it on.
@@ -92,7 +92,7 @@ Run `git pull` before making changes (the bot adds a commit with the diagram).
 - The layout lives on the **left** half (central) — after keymap changes, flashing the left half is enough.
 - Flash the right half (peripheral) only when the ZMK version or the trackpad/right-half hardware settings change.
 - Enter the bootloader: double-tap RST or leader `B O O T`, then copy the `.uf2` to the `XIAO-BOOT` drive.
-- **Bluetooth "connected" but not typing (reconnects every few seconds):** the pairing keys on the host and the keyboard no longer match (`bluetoothctl info` shows `Paired: no`, `Connected: yes`). Clear both sides: `bluetoothctl remove <addr>` → unplug USB (or leader `B L E`) → leader `B A`, then leader `C L E A R` → `bluetoothctl` `scan on`, `pair`, `trust`, `connect`. While USB is plugged in, ZMK sends keys over USB, not BT. Flashing firmware keeps pairings; only `settings_reset` clears them. There are no BT keys on NAV (accidental profile switches while typing) — use the leader.
+- **Bluetooth "connected" but not typing (reconnects every few seconds):** the pairing keys on the host and the keyboard no longer match (`bluetoothctl info` shows `Paired: no`, `Connected: yes`). Clear both sides: `bluetoothctl remove <addr>` → unplug USB (or leader `B L E`) → leader `B A`, then leader `C L R` → `bluetoothctl` `scan on`, `pair`, `trust`, `connect`. While USB is plugged in, ZMK sends keys over USB, not BT. Flashing firmware keeps pairings; only `settings_reset` clears them. There are no BT keys on NAV (accidental profile switches while typing) — use the leader.
 - **If a new layer doesn't work after flashing:** ZMK Studio stores the layer order in the keyboard's memory, and it takes precedence over the firmware. Go to https://zmk.studio (Chrome, USB) → unlock → **Restore Stock Settings**. Bluetooth pairings are kept.
 - Changes saved in ZMK Studio override the keymap — the source of truth for the layout is [config/toucan.keymap](config/toucan.keymap).
 

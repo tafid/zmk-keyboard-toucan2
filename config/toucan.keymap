@@ -145,13 +145,13 @@
             bt2   { sequence = <B D>;       bindings = <&bt BT_SEL 2>; };
             bt3   { sequence = <B F>;       bindings = <&bt BT_SEL 3>; };
             bt4   { sequence = <B G>;       bindings = <&bt BT_SEL 4>; };
-            btclr { sequence = <C L E A R>; bindings = <&bt BT_CLR>; };
+            btclr { sequence = <C L R>;     bindings = <&bt BT_CLR>; };
             usb   { sequence = <U S B>;     bindings = <&out OUT_USB>; };
             ble   { sequence = <B L E>;     bindings = <&out OUT_BLE>; };
             boot  { sequence = <B O O T>;   bindings = <&bootloader>; };
             reset { sequence = <R E S E T>; bindings = <&sys_reset>; };
-            stud  { sequence = <S T U D>;   bindings = <&studio_unlock>; };
-            caps  { sequence = <C A P S>;   bindings = <&caps_word>; };
+            stud  { sequence = <S T U>;     bindings = <&studio_unlock>; };
+            caps  { sequence = <C A P>;     bindings = <&caps_word>; };
         };
     };
 
