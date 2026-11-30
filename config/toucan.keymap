@@ -165,7 +165,18 @@
 
     combos {
         compatible = "zmk,combos";
-        // Временно отключены на время пробы комбо urob: E+R → -, U+I → _ (теперь J+M и H+N)
+        combo_minus {
+            timeout-ms = <50>;
+            key-positions = <3 4>;   // E R → - (дублирует J+M из urob)
+            bindings = <&kp MINUS>;
+            layers = <BASE>;
+        };
+        combo_under {
+            timeout-ms = <50>;
+            key-positions = <7 8>;   // U I → _ (дублирует H+N из urob)
+            bindings = <&kp UNDER>;
+            layers = <BASE>;
+        };
         combo_leader {
             timeout-ms = <50>;
             require-prior-idle-ms = <150>;   // не срабатывает посреди слова

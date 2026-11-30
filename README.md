@@ -37,6 +37,8 @@ Symbols are grouped (comparisons `! < > =`, arithmetic `- + / *`, brackets), and
 ### Combos
 | Keys | Result | Layers |
 |------|--------|--------|
+| E + R | `-` | BASE |
+| U + I | `_` | BASE |
 | C + V | Leader | BASE |
 | . + / | Numword | BASE |
 | Q + W | Smart-mouse | BASE |
@@ -56,7 +58,6 @@ Vertical (same finger, 30 ms, only after 50 ms idle; BASE only — urob also has
 | G+B | `~` | L+. | `\|` |
 
 Horizontal (18 ms, only after 150 ms idle): J+K `(` and K+L `)` on BASE (with Shift: `<` `>`; held, they act as the two home-row mods), M+, `[` and ,+. `]` on BASE; on NAV the same pairs give `<` `>` `{` `}`.
-E+R `-` and U+I `_` are disabled while trying these out.
 
 ### Leader key — [urob/zmk-leader-key](https://github.com/urob/zmk-leader-key) module
 C+V, then a letter sequence:
