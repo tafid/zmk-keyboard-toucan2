@@ -68,12 +68,12 @@ layers:
   - RIGHT
   - PrtSc
   - ScrLk
-  - Gui+1
-  - Gui+2
-  - Gui+3
-  - Gui+4
-  - Gui+5
   - Gui+6
+  - Gui+5
+  - Gui+4
+  - Gui+3
+  - Gui+2
+  - Gui+1
   - HOME
   - PgDn
   - PgUp
