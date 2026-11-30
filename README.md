@@ -15,10 +15,10 @@ The diagram is redrawn automatically on every push (see [Build](#build)).
 | 2 | SYM | hold Bspc | Getreuer's symbol layer |
 | 3 | ADJ | Space + Bspc together (tri-layer) | F1–F12, volume |
 | 4 | MOU | touching the trackpad | mouse clicks on the thumbs |
-| 5 | NUM | hold Esc, Numword | numpad on the right half |
+| 5 | NUM | hold Del, Numword | numpad on the right half |
 | 6–7 | extra_2/3 | — | reserved for ZMK Studio |
 
-Thumbs: `Esc/NUM  Space/NAV  Tab/GUI | Enter  Bspc/SYM  Del`. Tab, Esc, Space, Enter, Bspc and Del live on the thumbs only.
+Thumbs: `Esc  Space/NAV  Tab/GUI | Enter  Bspc/SYM  Del/NUM`. Tab, Esc, Space, Enter, Bspc and Del live on the thumbs only.
 
 ## What's used and why
 
@@ -59,7 +59,7 @@ C+V, then a letter sequence:
 M+, activates the number layer, which turns itself off on the first non-number key (space, Enter, a left-hand letter). Bspc, `.`, `,`, `-`, `+`, `*`, `/` and `=` keep it on.
 
 ### Key repeat and other tweaks
-- Tap, then immediately hold a thumb key (≤175 ms) to repeat it: Bspc, Space, Esc (Del repeats on a plain hold) (`quick-tap-ms`).
+- Tap, then immediately hold a thumb key (≤175 ms) to repeat it: Bspc, Space, Del (Esc repeats on a plain hold) (`quick-tap-ms`).
 - Two-finger scrolling is inverted (`trackpad_listener` override in the keymap).
 - Two broken upstream bindings in ADJ (`&mo TAB`, `&bt LSHFT`) were removed.
 

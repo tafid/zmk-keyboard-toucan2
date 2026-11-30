@@ -54,7 +54,7 @@
     time-to-max-speed-ms = <300>;
     delay-ms = <0>;
 };
-// Пока держишь NAV (Space) — курсор/скролл ×3 (warp), NUM (Esc) — курсор ×0,5 (precision)
+// Пока держишь NAV (Space) — курсор/скролл ×3 (warp), NUM (Del) — курсор ×0,5 (precision)
 &mmv_input_listener {
     warp { layers = <NAV>; input-processors = <&zip_xy_scaler 3 1>; };
     precision { layers = <NUM>; input-processors = <&zip_xy_scaler 1 2>; };
@@ -173,7 +173,7 @@
                 &kp GRAVE &kp Q      &kp W      &kp E       &kp R       &kp T   &kp Y &kp U       &kp I       &kp O     &kp P        &kp LBKT
                 &kp LSHFT HML(LGUI, A) HML(LALT, S) HML(LSHFT, D) HML(LCTRL, F) &kp G   &kp H HMR(RCTRL, J) HMR(RSHFT, K) HMR(RALT, L) HMR(RGUI, SEMI) &kp SQT
                 &kp LCTRL &kp Z      &kp X      &kp C       &kp V       &kp B   &kp N &kp M       &kp COMMA   &kp DOT   &kp FSLH     &kp RBKT
-                                     &lt NUM ESC &lt NAV SPACE &mt LGUI TAB   &kp RET &lt SYM BSPC &kp DEL
+                                     &kp ESC &lt NAV SPACE &mt LGUI TAB   &kp RET &lt SYM BSPC &lt NUM DEL
             >;
         };
 
