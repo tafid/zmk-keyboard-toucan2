@@ -37,12 +37,12 @@ layers:
   - .
   - /
   - ']'
-  - {t: ESC, h: NUM}
+  - ESC
   - {t: SPACE, h: NAV}
   - {t: TAB, h: LGUI}
   - RET
   - {t: BSPC, h: SYM}
-  - DEL
+  - {t: DEL, h: NUM}
   NAV:
   - {t: ▽, type: trans}
   - '1'
@@ -252,12 +252,12 @@ layers:
   - '3'
   - .
   - ','
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {type: held}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   MSE:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
