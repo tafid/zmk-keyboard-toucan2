@@ -67,7 +67,7 @@ C+V, then a letter sequence:
 | `B A` / `B S` / `B D` / `B F` / `B G` | Bluetooth profile 0–4 |
 | `C L E A R` | clear the current BT profile |
 | `U S B` / `B L E` | select output |
-| `B O O T` | bootloader of the half where the leader was pressed: C+V → left; ADJ (Space + Bspc) + the `[` key → right |
+| `B O O T` | bootloader of the half where the leader was pressed: ADJ (Space + Bspc) + the outer top corner of that half (left corner → left, right corner → right); C+V is the left half |
 | `R E S E T` | reset |
 | `S T U D` | unlock ZMK Studio |
 | `C A P S` | Caps Word |
