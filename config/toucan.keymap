@@ -90,6 +90,41 @@
             hold-trigger-on-release;
         };
 
+        // Скобки комбо J+K / K+L: тап ( ), с Shift < > (urob: lpar_lt / rpar_gt)
+        lpar_lt: lpar_lt {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LPAR>, <&kp LT>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        rpar_gt: rpar_gt {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp RPAR>, <&kp GT>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        // Hold-tap для комбо на HRM-клавишах (urob ZMK_COMBO_8): удержание = моды обеих клавиш, тап = скобка
+        hm_combo_lpar: hm_combo_lpar {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&lpar_lt>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
+            hold-trigger-on-release;
+        };
+        hm_combo_rpar: hm_combo_rpar {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&rpar_gt>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
+            hold-trigger-on-release;
+        };
+
         // Leader key (urob/zmk-leader-key): вызывается комбо C+V, дальше — последовательность букв
         // Smart-mouse (urob/zmk-tri-state): комбо Q+W включает слой MSE, любая не-мышиная клавиша выключает
         smart_mouse: smart_mouse {
@@ -129,29 +164,18 @@
 
     combos {
         compatible = "zmk,combos";
-        combo_minus {
-            timeout-ms = <50>;
-            key-positions = <3 4>;   // E R
-            bindings = <&kp MINUS>;
-            layers = <BASE>;
-        };
-        combo_under {
-            timeout-ms = <50>;
-            key-positions = <7 8>;   // U I
-            bindings = <&kp UNDER>;
-            layers = <BASE>;
-        };
+        // Временно отключены на время пробы комбо urob: E+R → -, U+I → _ (теперь J+M и H+N)
         combo_leader {
             timeout-ms = <50>;
             require-prior-idle-ms = <150>;   // не срабатывает посреди слова
-            key-positions = <27 28>; // C V (зеркально M+, для Numword)
+            key-positions = <27 28>; // C V
             bindings = <&leader>;
             layers = <BASE>;
         };
         combo_numword {
             timeout-ms = <50>;
             require-prior-idle-ms = <150>;
-            key-positions = <31 32>; // M ,  → Numword: цифры до первой не-цифры
+            key-positions = <33 34>; // . /  → Numword: цифры до первой не-цифры
             bindings = <&num_word NUM>;
             layers = <BASE>;
         };
@@ -162,6 +186,36 @@
             bindings = <&smart_mouse>;
             layers = <BASE>;
         };
+
+        // ── Символьные комбо urob/zmk-config (config/combos.dtsi), на наших QWERTY-позициях ──
+        // Горизонтальные (18 мс, idle 150). J+K / K+L — hold-tap: удержание = те же моды, что J+K / K+L (как у urob)
+#define H_COMBO(name, pos, bind, lay) name { timeout-ms = <18>; require-prior-idle-ms = <150>; key-positions = <pos>; bindings = <bind>; layers = <lay>; };
+        H_COMBO(combo_lpar, 19 20, &hm_combo_lpar RS(RCTRL) 0, BASE)   // J K → (   Shift: <
+        H_COMBO(combo_rpar, 20 21, &hm_combo_rpar RS(RALT) 0,  BASE)   // K L → )   Shift: >
+        H_COMBO(combo_lbkt, 31 32, &kp LBKT, BASE)                     // M , → [
+        H_COMBO(combo_rbkt, 32 33, &kp RBKT, BASE)                     // , . → ]
+        H_COMBO(combo_lt,   19 20, &kp LT,   NAV)                      // в NAV: < > { }
+        H_COMBO(combo_gt,   20 21, &kp GT,   NAV)
+        H_COMBO(combo_lbrc, 31 32, &kp LBRC, NAV)
+        H_COMBO(combo_rbrc, 32 33, &kp RBRC, NAV)
+        // Вертикальные (30 мс, idle 50). Не в NUM: справа там цифровой блок (у urob NUM другой)
+#define V_COMBO(name, pos, key) name { timeout-ms = <30>; require-prior-idle-ms = <50>; key-positions = <pos>; bindings = <&kp key>; layers = <BASE NAV>; };
+        V_COMBO(combo_at,    2 14,  AT)      // W S
+        V_COMBO(combo_hash,  3 15,  HASH)    // E D
+        V_COMBO(combo_dllr,  4 16,  DLLR)    // R F
+        V_COMBO(combo_prcnt, 5 17,  PRCNT)   // T G
+        V_COMBO(combo_grave, 14 26, GRAVE)   // S X
+        V_COMBO(combo_bslh,  15 27, BSLH)    // D C
+        V_COMBO(combo_equal, 16 28, EQUAL)   // F V
+        V_COMBO(combo_tilde, 17 29, TILDE)   // G B
+        V_COMBO(combo_caret, 6 18,  CARET)   // Y H
+        V_COMBO(combo_plus,  7 19,  PLUS)    // U J
+        V_COMBO(combo_star,  8 20,  STAR)    // I K
+        V_COMBO(combo_amps,  9 21,  AMPS)    // O L
+        V_COMBO(combo_under, 18 30, UNDER)   // H N
+        V_COMBO(combo_minus, 19 31, MINUS)   // J M
+        V_COMBO(combo_fslh,  20 32, FSLH)    // K ,
+        V_COMBO(combo_pipe,  21 33, PIPE)    // L .
     };
 
     keymap {
@@ -181,8 +235,8 @@
             display-name = "NAV";
             bindings = <
                 &trans      &kp N1          &kp N2       &kp N3       &kp N4       &kp N5         &kp N6   &kp N7   &kp N8 &kp N9    &kp N0 &trans
-                &bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp PSCRN &trans
-                &studio_unlock &kp EXCL   &kp AT       &kp HASH     &kp DLLR     &kp PRCNT            &kp HOME &kp PG_DN &kp PG_UP &kp END &kp INS &trans
+                &bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp PSCRN &kp SLCK
+                &studio_unlock &kp EXCL   &kp AT       &kp HASH     &kp DLLR     &kp PRCNT            &kp HOME &kp PG_DN &kp PG_UP &kp END &kp INS &kp PAUSE_BREAK
                                                 &trans       &trans       &trans         &trans   &trans   &trans
             >;
         };

@@ -11,7 +11,7 @@ The diagram is redrawn automatically on every push (see [Build](#build)).
 | # | Layer | Activation | Contents |
 |---|-------|------------|----------|
 | 0 | BASE | always on | QWERTY, home row mods, outer columns `` ` `` Shift Ctrl / `[` `'` `]` |
-| 1 | NAV | hold Space | numbers, shifted numbers `! @ # $ %` under 1–5, arrows, Home/PgDn/PgUp/End, PrtSc, Ins, Bluetooth, Studio |
+| 1 | NAV | hold Space | numbers, shifted numbers `! @ # $ %` under 1–5, arrows, Home/PgDn/PgUp/End, PrtSc, ScrLk, Ins, Pause, Bluetooth, Studio |
 | 2 | SYM | hold Bspc | Getreuer's symbol layer |
 | 3 | ADJ | Space + Bspc together (tri-layer) | F1–F12, volume |
 | 4 | MOU | touching the trackpad | mouse clicks on the thumbs |
@@ -34,13 +34,29 @@ A "classic" fallback (`&mt`, `tap-preferred`, 220 ms) is built from the same com
 ### Getreuer's symbol layer (SYM)
 Symbols are grouped (comparisons `! < > =`, arithmetic `- + / *`, brackets), and common pairs are finger rolls: `!=`, `<=`, `+=`, `/*`, `->`, `=>`, `()`. Differences from the original: `→` is replaced with `\`; the right edge has `Ctrl+Bspc` (delete word) and `?`.
 
-### Combos (BASE only)
-| Keys | Result |
-|------|--------|
-| E + R | `-` |
-| U + I | `_` |
-| C + V | Leader |
-| M + , | Numword |
+### Combos
+| Keys | Result | Layers |
+|------|--------|--------|
+| C + V | Leader | BASE |
+| . + / | Numword | BASE |
+| Q + W | Smart-mouse | BASE |
+
+Symbol combos from [urob/zmk-config](https://github.com/urob/zmk-config) (`config/combos.dtsi`), mapped to QWERTY positions.
+Vertical (same finger, 30 ms, only after 50 ms idle; BASE and NAV):
+
+| Left | | Right | |
+|------|---|-------|---|
+| W+S | `@` | Y+H | `^` |
+| E+D | `#` | U+J | `+` |
+| R+F | `$` | I+K | `*` |
+| T+G | `%` | O+L | `&` |
+| S+X | `` ` `` | H+N | `_` |
+| D+C | `\` | J+M | `-` |
+| F+V | `=` | K+, | `/` |
+| G+B | `~` | L+. | `\|` |
+
+Horizontal (18 ms, only after 150 ms idle): J+K `(` and K+L `)` on BASE (with Shift: `<` `>`; held, they act as the two home-row mods), M+, `[` and ,+. `]` on BASE; on NAV the same pairs give `<` `>` `{` `}`.
+E+R `-` and U+I `_` are disabled while trying these out.
 
 ### Leader key — [urob/zmk-leader-key](https://github.com/urob/zmk-leader-key) module
 C+V, then a letter sequence:
@@ -56,7 +72,7 @@ C+V, then a letter sequence:
 | `C A P S` | Caps Word |
 
 ### Numword — [urob/zmk-auto-layer](https://github.com/urob/zmk-auto-layer) module
-M+, activates the number layer, which turns itself off on the first non-number key (space, Enter, a left-hand letter). Bspc, `.`, `,`, `-`, `+`, `*`, `/` and `=` keep it on.
+.+/ activates the number layer, which turns itself off on the first non-number key (space, Enter, a left-hand letter). Bspc, `.`, `,`, `-`, `+`, `*`, `/` and `=` keep it on.
 
 ### Key repeat and other tweaks
 - Tap, then immediately hold a thumb key (≤175 ms) to repeat it: Bspc, Space, Del (Esc repeats on a plain hold) (`quick-tap-ms`).
